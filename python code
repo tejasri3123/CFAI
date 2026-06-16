@@ -1,0 +1,134 @@
+import random
+import time
+
+# ==============================
+# CO1: Problem Representation
+# ==============================
+class TrafficState:
+    def init(self):
+        self.roads = {
+            "North": random.randint(10, 100),
+            "South": random.randint(10, 100),
+            "East": random.randint(10, 100),
+            "West": random.randint(10, 100)
+        }
+
+    def display(self):
+        print("\nCurrent Traffic State")
+        for road, vehicles in self.roads.items():
+            print(f"{road}: {vehicles} vehicles")
+
+
+# ==============================
+# CO2: Search Algorithm (Greedy)
+# ==============================
+class SearchOptimizer:
+    def find_best_road(self, roads):
+        return max(roads, key=roads.get)
+
+
+# ==============================
+# CO3: Constraint Satisfaction
+# ==============================
+class CSPConstraints:
+    MIN_GREEN = 15
+    MAX_GREEN = 60
+
+    def allocate_time(self, vehicles):
+        green_time = vehicles // 2
+
+        if green_time < self.MIN_GREEN:
+            green_time = self.MIN_GREEN
+
+        if green_time > self.MAX_GREEN:
+            green_time = self.MAX_GREEN
+
+        return green_time
+
+
+# ==============================
+# CO4: Decision-Making Agent
+# ==============================
+class TrafficAgent:
+    def decide(self, best_road):
+        return best_road
+
+
+# ==============================
+# CO5: Uncertainty Handling
+# ==============================
+class TrafficPrediction:
+    def predict_next(self, current):
+        prediction = {}
+
+        for road, vehicles in current.items():
+            change = random.randint(-10, 20)
+            prediction[road] = max(0, vehicles + change)
+
+        return prediction
+
+
+# ==============================
+# CO6: Integrated AI System
+# ==============================
+class SmartSignalSystem:
+
+    def init(self):
+        self.state = TrafficState()
+        self.search = SearchOptimizer()
+        self.csp = CSPConstraints()
+        self.agent = TrafficAgent()
+        self.predictor = TrafficPrediction()
+
+    def run(self):
+
+        self.state.display()
+
+        # CO2 Search
+        best_road = self.search.find_best_road(self.state.roads)
+
+        # CO4 Decision
+        selected_road = self.agent.decide(best_road)
+
+        # CO3 Constraints
+        green_time = self.csp.allocate_time(
+            self.state.roads[selected_road]
+        )
+
+        # CO5 Prediction
+        future = self.predictor.predict_next(
+            self.state.roads
+        )
+
+        # CO6 Explainable Output
+        print("\n========== AI DECISION ==========")
+        print("Selected Road :", selected_road)
+        print("Vehicle Count :", self.state.roads[selected_road])
+        print("Green Time    :", green_time, "seconds")
+
+        print("\nPredicted Future Traffic")
+        for road, value in future.items():
+            print(f"{road}: {value}")
+
+        print("\nReasoning:")
+        print("1. Traffic state collected.")
+        print("2. Greedy search found maximum traffic road.")
+        print("3. Constraints checked.")
+        print("4. Agent selected road.")
+        print("5. Future traffic predicted.")
+        print("6. Signal timing optimized.")
+
+
+# ==============================
+# Main Program
+# ==============================
+for cycle in range(5):
+
+    print("\n\n================================")
+    print("SIGNAL CYCLE", cycle + 1)
+    print("================================")
+
+    system = SmartSignalSystem()
+    system.run()
+
+    time.sleep(2)
